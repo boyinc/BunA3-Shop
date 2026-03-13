@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | BunA3 Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">BunA3 Admin</div>
+    <div class="topbar-right">
+      <div class="admin-profile">
+        <span class="admin-name" id="username">Admin</span>
+        <img src="assets/img/avatar.png" alt="Avatar" class="avatar" id="avatar">
+        <button class="logout-btn">Logout</button>
+      </div>
+      <button id="toggleSidebar" class="mobile-only">☰</button>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+    <ul>
+      <li class="active">Dashboard</li>
+      <a href="product.html"><li>Data Produk</li></a>
+      <a href="pesanan.html"><li>Pesanan</li></a>
+    <a href="chat.html"><li>Chat
+    <span id="chat-badge"
+      class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+      style="font-size: 10px;">
+      0
+    </span>
+    </li></a>
+      <li>Laporan</li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    <h1>Selamat Datang di BunA3 Admin Panel</h1>
+    <div class="grid">
+      <div class="card">
+        <h3>Total Pesanan</h3>
+        <p id="totalOrder">0</p>
+      </div>
+      <div class="card">
+        <h3>Pesanan Masuk</h3>
+        <p id="newOrder">0</p>
+      </div>
+      <div class="card">
+        <h3>Pesanan Dibayar</h3>
+        <p id="paidOrder">0</p>
+      </div>
+      <div class="card">
+        <h3>Pesanan Selesai</h3>
+        <p id="completedOrder">0</p>
+      </div>
+      <div class="card">
+        <h3>Pesanan Dibatalkan</h3>
+        <p id="cancelledOrder">0</p>
+      </div>
+      <div class="card">
+        <h3>Total Penjualan</h3>
+        <p id="totalIncome">Rp0</p>
+      </div>
+      <div class="card">
+        <div onclick="window.location.href='chat.html'">
+            <h3>Chat Baru</h3>
+            <p id="newChats">0</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

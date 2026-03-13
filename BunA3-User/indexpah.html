@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda - BunA3 Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="img/favicon.png" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">BunA3 Shop</div>
+    <div class="user-info" id="userProfile">
+      <img src="img/avatar.png" class="avatar" alt="avatar" />
+      <span id="username">User</span>
+      <div class="profile-dropdown" id="dropdownMenu">
+        <p id="profileName">User Name</p>
+        <p id="profileEmail">user@email.com</p>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Selamat datang di BunA3 Shop 👋</h1>
+    <p>Pesan makanan favoritmu dengan mudah dan cepat.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat-box">🛒 Keranjang: <span id="cartCount">0</span></div>
+    <div class="stat-box">📦 Pesanan Aktif: <span id="orderCount">0</span></div>
+  </section>
+
+  <main class="produk-section">
+    <h2>Katalog Produk</h2>
+    <div id="produk-container" class="produk-grid">
+      <!-- Produk ditampilkan di sini -->
+    </div>
+  </main>
+
+  <!-- Chat Icon -->
+  <div class="chat-icon" id="chatToggle">💬</div>
+
+  <!-- Chat Box -->
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">Chat Admin <span id="closeChat">✖</span></div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Tulis pesan..." />
+      <button id="sendChatBtn">Kirim</button>
+    </div>
+  </div>
+
+  <footer><p>&copy; 2025 BunA3 Shop</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

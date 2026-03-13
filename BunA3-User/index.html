@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda - BunA3 Shop</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="/user/assets/favicon.png" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo"><img src="/user/assets/logo.png" alt="BunA3" height="40" class="me-2">BunA3 Shop</div>
+    <div class="user-info" id="userProfile">
+      <img id="avatar" class="avatar" alt="avatar" />
+      <span id="username"></span>
+      <div class="profile-dropdown" id="dropdownMenu">
+        <div class="profile-picture-wrapper">
+          <img id="avatarLarge" src="" alt="Foto Profil" />
+          <label id="editIcon" style="cursor: pointer;">✏️</label>
+        </div>        
+        <p id="profileName">User Name</p>
+        <p id="role">role</p>
+        <button id="logoutBtn">Logout</button>
+        <input type="file" id="avatarInput" accept="image/*" style="display: none;" />
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Selamat datang di BunA3 Shop 👋</h1>
+    <p>Pesan makanan favoritmu dengan mudah dan cepat.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat-box" onclick="renderCartPanel()">🛒 Keranjang: <span id="cartCount">0</span></div>
+    <div id="statOrder" class="stat-box">📦 Pesanan Aktif: <span id="orderCount">0</span></div>
+  </section>
+
+  <main class="produk-section">
+    <div class="promo-banner">
+    <div class="marquee-wrapper">
+      <div class="marquee-content">
+        <span>Promo Spesial: Mie Jebew + Pangsit cuma Rp25.000!</span>
+        <span>Pempek 3 Gratis 1!</span>
+        <span>Siomay Diskon 10%!</span>
+      </div>
+    </div>
+  </div>
+    
+    <h2>Katalog Produk</h2>
+    <div id="produk-container" class="produk-grid">
+      <!-- Produk ditampilkan di sini -->
+    </div>
+  </main>
+
+    <!-- Floating Cart Panel -->
+  <div id="cartPanel" class="cart-panel">
+  <div class="cart-panel-header">
+    <h4>Isi Keranjang</h4>
+    <button id="closeCartPanel" class="cart-close" aria-label="Tutup">✕</button>
+  </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-actions">
+      <div style="margin-top: 15px;">
+        <textarea id="globalNote" placeholder="Catatan untuk pesanan (opsional)..." style="width:100%; border-radius:6px;"></textarea>
+      </div>      
+      <button onclick="checkoutCart()">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Floating Panel Pesanan -->
+<div id="orderPanel" class="order-panel">
+  <div class="order-panel-header">
+    <h4>Pesanan Kamu</h4>
+    <button id="closeOrderPanel">✖</button>
+  </div>
+  <div class="order-tab-selector">
+    <button class="order-tab active" data-tab="pending">Aktif</button>
+    <button class="order-tab" data-tab="paid">Selesai</button>
+    <button class="order-tab" data-tab="cancelled">Dibatalkan</button>
+  </div>
+  <div id="orderContent" class="order-content">
+    <p class="text-muted">Memuat pesanan...</p>
+  </div>
+</div>
+
+<!-- Modal Upload Bukti -->
+<div id="uploadModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <h4>Upload Bukti Pembayaran</h4>
+    <!-- ⬇️ Ini harus ada -->
+    <div id="uploadInfo"></div>
+
+    <input type="file" id="buktiInput" accept="image/*" />
+    <img id="buktiPreview" src="" style="max-width: 100%; margin-top: 10px;" />
+    <button id="uploadBuktiBtn">Upload</button>
+    <button onclick="closeModal()" id="closeUploadModalBtn" type="button">Batal</button>
+  </div>
+</div>
+
+
+  <!-- Chat Icon -->
+  <div class="chat-icon" id="chatToggle">💬</div>
+
+  <!-- Chat Box -->
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">Chat Admin <span id="closeChat">✖</span></div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Tulis pesan..." />
+      <button id="sendChatBtn">Kirim</button>
+    </div>
+  </div>
+
+  <footer class="text-center text-muted py-3">
+    <strong>Boyinc</strong> copyright &copy; 2025 All rights reserved
+  </footer>
+  <script src="js/index.js"></script>
+</body>
+</html>

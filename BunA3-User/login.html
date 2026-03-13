@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Pelanggan - BunA3 Shop</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="icon" href="/user/assets/favicon.png" />
+  <style>
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #f4f6f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 24px;
+}
+
+  </style>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("login-form");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+          });
+
+          const data = await res.json();
+          if (!res.ok) return alert(data.message || "Login gagal");
+
+          if (data.token && data.role === "user" || data.role === "root") {
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("role", data.role);
+            window.location.href = "/user/index.html";
+          } else {
+            alert("Akun ini bukan pelanggan.");
+          }
+        } catch (err) {
+          alert("Gagal login: " + err.message);
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="login-box card shadow">
+    <div class="card-body login-card-body">
+      <div class="text-center mb-3">
+        <img src="assets/logo.png" alt="BunA3 Logo" height="60">
+        <h4 class="mt-2">Login</h4>
+      </div>
+      <form id="login-form">
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Username" id="username" required />
+        </div>
+        <div class="mb-3">
+          <input type="password" class="form-control" placeholder="Password" id="password" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Masuk</button>
+        <p><a href="register.html">Belum Punya Akun?</a></p>
+      </form>
+      <footer class="text-center text-muted py-3">
+        <strong>Boyinc</strong> copyright &copy; 2025 All rights reserved
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

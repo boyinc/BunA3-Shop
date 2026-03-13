@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Akun - BunA3 Shop</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="icon" href="/user/assets/favicon.png" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      max-width: 450px;
+      width: 100%;
+      border-radius: 24px;
+    }
+  </style>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("register-form");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const nama = document.getElementById("nama").value.trim();
+        const alamat = document.getElementById("alamat").value.trim();
+
+        if (username.length < 3 || username.length > 20) {
+          return alert("Username harus 4-20 karakter.");
+        }
+
+        if (password.length < 6) {
+          return alert("Password minimal 6 karakter.");
+        }
+
+        if (!nama || nama.length < 3) {
+          return alert("Nama pengguna wajib diisi dan minimal 3 karakter.");
+        }
+
+        if (!alamat || alamat.length < 5) {
+          return alert("Alamat wajib diisi dan minimal 5 karakter.");
+        }
+
+        try {
+          const res = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password, nama, alamat })
+          });
+
+          const data = await res.json();
+          if (!res.ok) return alert(data.message || "Gagal mendaftar.");
+
+          alert("Registrasi berhasil! Silakan login.");
+          window.location.href = "/user/login.html";
+        } catch (err) {
+          alert("Gagal daftar: " + err.message);
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="login-box card shadow">
+    <div class="card-body login-card-body">
+      <div class="text-center mb-3">
+        <img src="assets/logo.png" alt="BunA3 Logo" height="60">
+        <h4 class="mt-2">Daftar Akun</h4>
+      </div>
+      <form id="register-form">
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Nama Lengkap" id="nama" required />
+        </div>
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Alamat" id="alamat" required />
+        </div>
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Username" id="username" required />
+        </div>
+        <div class="mb-3">
+          <input type="password" class="form-control" placeholder="Password" id="password" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Daftar</button>
+        <p><a href="login.html">Sudah Punya Akun?</a></p>
+      </form>
+      <footer class="text-center text-muted py-3">
+        <strong>Boyinc</strong> copyright &copy; 2025 All rights reserved
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

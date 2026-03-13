@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pesanan Masuk</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">BunA3 Admin</div>
+    <div class="topbar-right">
+      <div class="admin-profile">
+        <span class="admin-name" id="username">Admin</span>
+        <img src="assets/img/avatar.png" alt="Avatar" class="avatar" id="avatar">
+        <button class="logout-btn">Logout</button>
+      </div>
+      <button id="toggleSidebar" class="mobile-only">☰</button>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+    <ul>
+      <a href="index.html"><li>Dashboard</li></a>
+      <a href="product.html"><li>Data Produk</li></a>
+      <a href="pesanan.html"><li class="active">Pesanan</li></a>
+    <a href="chat.html"><li>Chat
+    <span id="chat-badge"
+      class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+      style="font-size: 10px;">
+      0
+    </span>
+    </li></a>
+      <li>Laporan</li>
+    </ul>
+  </aside>
+
+  <main class="content">
+  <div class="container mt-4">
+    <h2>Daftar Pesanan</h2>
+    <div class="mb-3 text-center" id="order-tabs">
+  <button class="btn btn-outline-primary me-1" data-tab="pending">Pending</button>
+  <button class="btn btn-outline-success me-1" data-tab="paid">Paid</button>
+  <button class="btn btn-outline-info me-1" data-tab="completed">Completed</button>
+  <button class="btn btn-outline-danger" data-tab="cancelled">Cancelled</button>
+</div>
+    <div id="daftar-pesanan"></div>
+  </div>
+  </main>
+  <script src="js/pesanan.js"></script>
+</body>
+</html>

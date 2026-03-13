@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tambah Produk - BunA3 Admin</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+</head>
+<body class="add-product-page">
+  <div class="container">
+    <h2>Tambah Produk Baru</h2>
+    <form id="add-product-form">
+      <input type="text" id="nama" placeholder="Nama Produk" required />
+      <input type="number" id="harga" placeholder="Harga (Rp)" required min="0" />
+      <input type="number" id="stok" placeholder="stok" required min="0" />
+      <label for="kategori">Jenis makanan</label>
+      <select id="kategori">
+        <option value="PO">PO</option>
+        <option value="Ready">Ready</option>
+      </select>
+      <input type="file" id="gambar" accept="image/*" />
+      <textarea id="deskripsi" placeholder="Deskripsi (opsional)"></textarea>
+      <button type="submit">Tambah Produk</button>
+    </form>
+    <p id="status" style="margin-top: 10px;"></p>
+  </div>
+
+  <script src="js/add-product.js" defer></script>
+</body>
+</html>

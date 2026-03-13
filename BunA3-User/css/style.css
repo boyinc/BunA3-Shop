@@ -1,0 +1,1057 @@
+:root{
+  --primary:#0070f3;
+  --danger:#ff5f5f;
+  --ink:#222;
+  --muted:#6b7280;
+  --soft:#f3f6ff;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f9ff;
+  color: #333;
+}
+.topbar {
+  background: #0070f3;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+.user-info {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+#avatarLarge.zoomed {
+  transform: scale(1.2);
+  transition: transform 0.3s ease;
+}
+
+#dropdownMenu p {
+  color: #333;
+  font-weight: 500;
+  margin: 4px 0;
+  text-align: center;
+}
+
+
+.profile-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 10px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  width: 260px;
+  z-index: 100;
+  display: none;
+  transition: all 0.3s ease;
+}
+
+.profile-dropdown.active {
+  display: block;
+}
+
+.profile-picture-wrapper {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto;
+}
+
+#avatarLarge {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #eaeaea;
+  transition: transform 0.3s;
+}
+
+#avatarLarge.zoomed {
+  transform: scale(1.5);
+}
+
+#editIcon {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  background: #ff5252;
+  color: #fff;
+  padding: 6px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s;
+}
+
+#editIcon:hover {
+  background: #e53935;
+}
+
+#profileName {
+  text-align: center;
+  margin: 15px 0 5px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #333;
+}
+
+#profileEmail {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+#logoutBtn {
+  display: block;
+  width: 100%;
+  background: #ff5252;
+  color: white;
+  padding: 10px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#logoutBtn:hover {
+  background: #e53935;
+}
+
+
+
+.hero {
+  background: linear-gradient(to bottom, #eaf3ff, #f9fbfc);
+  text-align: center;
+  padding: 40px 15px;
+}
+.hero h1 {
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+.stats {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 10px;
+  transition: top 0.3s ease;
+}
+
+.stats.fixed {
+  position: fixed;
+  top: 10px;
+  width: 100%;
+  z-index: 99;
+}
+
+/* Trik: tambahin padding-top buat body kalau perlu */
+body.with-fixed-stats {
+  padding-top: 60px; /* sesuai tinggi stats asli */
+}
+
+.stat-box {
+  background: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.produk-section {
+  padding: 30px;
+}
+.produk-section h2 {
+  margin-bottom: 20px;
+}
+.produk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.produk-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+.produk-card:hover {
+  transform: translateY(-4px);
+}
+.produk-card img {
+  max-width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.produk-card h4 {
+  margin: 8px 0 4px;
+  font-size: 1rem;
+}
+.produk-card p {
+  font-size: 0.9rem;
+  color: #555;
+}
+.produk-card button {
+  background: #0070f3;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.produk-card button:hover {
+  background: #005ad6;
+}
+
+/* =======================
+   CART PANEL (modern, biru)
+   ======================= */
+
+/* Panel & animasi buka/tutup (pakai top + opacity) */
+.cart-panel{
+  position: fixed;
+  top: -300px;                /* awalnya di atas layar */
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(620px, 96vw);    /* ⬅️ lebar dinaikkan */
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.12);
+  padding: 16px 20px;
+  z-index: 1000;
+  transition: top .4s ease, opacity .4s ease;
+  opacity: 0;
+  pointer-events: none;       /* biar gak nutupin klik saat tertutup */
+}
+.cart-panel.active{
+  top: 80px;                  /* muncul di bawah topbar */
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Judul */
+.cart-panel h4{
+  margin:0 0 10px 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Header sticky: judul kiri, tombol X kanan */
+.cart-panel-header{
+  position: sticky; top: 0; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff;
+  padding: 10px 0 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eef2ff;
+}
+.cart-close{
+  border: 0; background: transparent; cursor: pointer;
+  width: 28px; height: 28px; border-radius: 6px;
+  color: #666; font-size: 16px; line-height: 1;
+}
+.cart-close:hover{ background:#f2f4f8; color:#222; }
+
+/* Area list yang scroll */
+#cartItems{
+  max-height: calc(100dvh - 240px);   /* sisakan ruang header+footer */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 6px;
+}
+#cartItems::-webkit-scrollbar{ width:8px; }
+#cartItems::-webkit-scrollbar-thumb{ background:#dde5ff; border-radius:6px; }
+
+/* Item jadi grid elegan:  img | title | price  →  img | qty | price  →  img | note | note */
+.cart-item{
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  grid-template-areas:
+    "img title price"
+    "img qty   price"
+    "img note  note";
+  gap: 8px 12px;
+  padding: 14px 6px;
+  border-bottom: 1px solid #eef1f7;
+}
+
+/* Title (div pertama) */
+.cart-item > div:first-child{
+  grid-area: title;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Gambar (div kedua) */
+.cart-item > div:nth-child(2){ grid-area: img; }
+.cart-item > div:nth-child(2) img{
+  width:60px; height:60px; object-fit:cover; border-radius:10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+
+/* Row qty (div ketiga) */
+.cart-item > div:nth-child(3){
+  grid-area: qty;
+  display:flex; align-items:center; gap:8px;
+}
+
+/* Harga (div keempat) */
+.cart-item > div:nth-child(4){
+  grid-area: price;
+  align-self: start;
+  color:#6b7280; font-weight:600;
+}
+
+/* Catatan (div kelima) */
+.cart-item > div:nth-child(5){ grid-area: note; }
+.cart-item .note-input{
+  width:100%;
+  border:1px solid #e5eaf5; border-radius:10px;
+  padding:10px 12px; background:#fff;
+  resize: vertical;
+  transition: border-color .2s, box-shadow .2s;
+}
+.cart-item .note-input:focus{
+  outline:none; border-color:#0070f3;
+  box-shadow: 0 0 0 3px rgba(0,112,243,.15);
+}
+
+/* Tombol +/-/✕ di row qty */
+.cart-item > div:nth-child(3) button{
+  width:34px; height:34px;
+  display:inline-flex; align-items:center; justify-content:center;
+  border-radius:10px;
+  border:1.5px solid #0070f3;
+  background:#fff; color:#0070f3;
+  font-weight:800; font-size:16px;
+  cursor:pointer; user-select:none;
+  transition: background .15s, color .15s, transform .05s, border-color .15s;
+}
+.cart-item > div:nth-child(3) button:hover{ background: rgba(0,112,243,.08); }
+.cart-item > div:nth-child(3) button:active{ transform: scale(.98); }
+
+/* angka qty */
+.cart-item .qty-count{
+  min-width:28px; text-align:center; font-weight:700; color:#111;
+  background:#fff; border:1px dashed #e5eaf5; border-radius:8px; padding:4px 6px;
+}
+
+/* tombol hapus (✕) = tombol ke-3 di row qty */
+.cart-item > div:nth-child(3) button:nth-of-type(3){
+  border-color:#ff5f5f; color:#ff5f5f;
+}
+.cart-item > div:nth-child(3) button:nth-of-type(3):hover{
+  background: rgba(255,95,95,.10);
+}
+
+/* Footer (textarea global + Checkout) sticky di bawah */
+.cart-actions{
+  position: sticky; bottom: 0; z-index: 2;
+  background:#fff;
+  padding-top:10px; margin-top:8px;
+  border-top:1px solid #eef2ff;
+  text-align: right; /* biar kompatibel sama style awalmu */
+}
+#globalNote{
+  width:100%;
+  border:1px solid #e5eaf5; border-radius:10px;
+  padding:10px 12px; resize:vertical;
+}
+#globalNote:focus{
+  outline:none; border-color:#0070f3;
+  box-shadow:0 0 0 3px rgba(0,112,243,.15);
+}
+.cart-actions button{
+  width:100%;
+  margin-top:10px;
+  background:#0070f3; color:#fff;
+  border:none; border-radius:10px;
+  padding:10px 14px; font-weight:700;
+  cursor:pointer; transition: background .15s, transform .05s, box-shadow .15s;
+  box-shadow: 0 6px 16px rgba(0,112,243,.22);
+}
+.cart-actions button:hover{ background:#005ad6; }
+
+
+/* Order content juga scroll (kamu sudah punya scrollbar style-nya) */
+#orderContent {
+  max-height: none;
+  overflow: visible;
+}
+
+
+.badge {
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.85em;
+  text-transform: capitalize;
+}
+.badge.pending { background: #f39c12; }
+.badge.paid { background: #3498db; }
+.badge.completed { background: #27ae60; }
+.badge.cancelled { background: #e74c3c; }
+
+.order-panel {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  padding: 20px;
+  z-index: 1001;
+  width: 90%;
+  max-width: 500px;
+  display: none;
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+  /* optional enak dipakai kalau isi panjang */
+  padding-right: 6px;
+  scrollbar-width: thin;                 /* Firefox */
+  scrollbar-color: #dde5ff transparent;  /* Firefox */
+}
+
+.order-panel.active {
+  display: block;
+}
+
+.order-panel::-webkit-scrollbar{ width: 8px; }            /* Chrome/Edge/Safari */
+.order-panel::-webkit-scrollbar-track{ background: transparent; }
+.order-panel::-webkit-scrollbar-thumb{
+  background: #dde5ff;
+  border-radius: 6px;
+}
+.order-panel::-webkit-scrollbar-thumb:hover{ background: #c8d6ff; }
+
+/* ===== ORDER PANEL: header sticky + tombol X kanan + scroll rapi ===== */
+
+/* #orderContent jangan jadi scroll container lagi */
+#orderContent {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Header sticky & layout kanan-kiri */
+.order-panel-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 6px 0 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Style tombol X — sesuai id di HTML kamu */
+#closeOrderPanel {
+  border: 0;
+  background: transparent;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: #666;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+#closeOrderPanel:hover { background: #f2f4f8; color: #222; }
+
+
+.order-tab-selector {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 10px;
+}
+
+.order-tab {
+  padding: 6px 12px;
+  border: none;
+  background: #eee;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.order-tab.active {
+  background: #007bff;
+  color: white;
+}
+
+.order-card-modern {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+}
+
+.order-header {
+  margin-bottom: 10px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.order-items {
+  margin-bottom: 10px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+.item-note {
+  font-size: 13px;
+  color: #555;
+  margin-left: 10px;
+}
+
+.order-total {
+  font-size: 15px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.order-note {
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.order-actions {
+  text-align: right;
+}
+
+.order-actions .btn-upload {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.order-actions .btn-upload:hover {
+  background-color: #0056b3;
+}
+
+.btn-cancel {
+  background-color: #ff5f5f;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* === Modal Overlay === */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.4); /* semi transparan */
+}
+
+/* === Modal Box === */
+.modal-content {
+  background-color: #ffffff;
+  margin: 5% auto;
+  padding: 20px 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 480px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* === Close Button === */
+.modal-content .close {
+  color: #aaa;
+  float: right;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  animation: fadeInModal 0.3s ease-in-out;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-content .close:hover {
+  color: #000;
+}
+
+/* === Upload Section === */
+#uploadInfo p {
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+#buktiInput {
+  margin-top: 12px;
+  width: 100%;
+}
+
+#buktiPreview {
+  display: block;
+  margin-top: 15px;
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* === Upload Button === */
+#uploadBuktiBtn {
+  margin-top: 18px;
+  width: 100%;
+  padding: 10px;
+  background-color: #0070f3;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+#uploadBuktiBtn:hover {
+  background-color: #005ecb;
+}
+
+.bukti-img {
+  max-width: 100%;
+  max-height: 150px;
+  border-radius: 8px;
+  object-fit: contain;
+  margin-top: 5px;
+}
+
+/* ===== Modal Upload Bukti - Tombol dan File Input ===== */
+#uploadModal {
+  z-index: 9999 !important;
+}
+
+#uploadModal input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fafafa;
+  color: #444;
+  margin-top: 12px;
+  transition: border-color 0.3s ease;
+}
+
+#uploadModal input[type="file"]:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Tombol Batal di bawah Upload */
+#closeUploadModalBtn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px;
+  font-size: 0.95rem;
+  background-color: #f4f4f4;
+  color: #555;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+#closeUploadModalBtn:hover {
+  background-color: #ddd;
+}
+
+
+
+
+
+
+.chat-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #0070f3;
+  color: white;
+  padding: 12px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  font-size: 1.3rem;
+  transition: background 0.2s ease;
+}
+.chat-icon:hover {
+  background: #005ad6;
+}
+#closeChat {
+  cursor: pointer;
+}
+.chat-box {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 320px;
+  max-height: 400px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+}
+.chat-header {
+  background: #0070f3;
+  color: white;
+  padding: 10px 14px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+.chat-input {
+  display: flex;
+  border-top: 1px solid #ccc;
+}
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-right: 1px solid #ccc;
+}
+.chat-input button {
+  padding: 10px 12px;
+  border: none;
+  background: #0070f3;
+  color: white;
+  cursor: pointer;
+}
+.chat-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  max-width: 75%;
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+
+.bubble.user {
+  background: #007bff;
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 0;
+}
+
+.bubble.admin {
+  background: #f1f1f1;
+  color: #333;
+  align-self: flex-start;
+  border-bottom-left-radius: 0;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 20px;
+  color: #777;
+  margin-top: 50px;
+}
+
+
+.produk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  padding: 20px;
+}
+.produk-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+.produk-card:hover {
+  transform: translateY(-4px);
+}
+
+.produk-card img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.produk-card h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+  margin: 8px 0 4px;
+}
+
+.produk-card p {
+  margin: 4px 0;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.produk-card p.stok {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.produk-card button {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  margin-top: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.produk-card button:hover {
+  background-color: #0056b3;
+}
+
+
+
+.produk-section {
+  padding: 40px 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.promo-banner {
+  background: linear-gradient(to right, #f0f8ff, #e6f0ff);
+  border-left: 5px solid #0070f3;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  font-size: 1rem;
+  color: #003f88;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.promo-banner::before {
+  content: "🎉";
+  font-size: 1.3rem;
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+  flex: 1; /* FIX utama */
+  min-width: 100%; /* bantu animasi bisa jalan penuh */
+}
+
+
+.marquee-content {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+
+.marquee-content span {
+  margin-right: 4rem;
+  display: inline-block;
+}
+
+.marquee-content span:not(:last-child)::after {
+  content: " • ";
+  margin-left: 0.5rem;
+}
+
+
+@keyframes marquee {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+
+.produk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.produk-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease;
+  height: 100%;
+  max-width: 280px;
+  margin: auto;
+}
+.produk-card:hover {
+  transform: translateY(-5px);
+}
+.produk-card img {
+  height: 180px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.produk-card h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 8px 0 4px;
+  text-align: center;
+}
+.produk-card p {
+  font-size: 0.95rem;
+  color: #444;
+  margin: 0 0 10px;
+}
+.produk-card button {
+  background-color: #0070f3;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.produk-card button:hover {
+  background-color: #005ad6;
+}
+
+
+/* Untuk HP */
+
+@media (max-width: 768px) {
+  .produk-section {
+    padding: 20px 15px;
+  }
+
+  .produk-grid {
+    gap: 16px;
+  }
+
+  .produk-card {
+    margin: 0 auto;
+    max-width: 100%;
+    width: 100%;
+    padding: 16px 12px;
+  }
+
+  .produk-card img {
+    height: 200px;
+  }
+}
+
+/* ===== Image Zoom / Lightbox ===== */
+.no-scroll { overflow: hidden; }
+
+#imgZoomOverlay{
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.78);
+  display: none;                 /* show via .active */
+  align-items: center; justify-content: center;
+  z-index: 11000;                /* > upload modal (9999) */
+}
+#imgZoomOverlay.active{ display: flex; }
+
+#imgZoomOverlay img{
+  max-width: 92vw; max-height: 92vh;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  cursor: grab;
+  transition: transform .15s ease;
+  /* transform di-set dari JS (translate + scale) */
+}
+
+#imgZoomOverlay .zoom-toolbar{
+  position: fixed; top: 12px; right: 12px;
+  z-index: 11001;
+  display: flex; gap: 8px;
+}
+
+#zoomClose{
+  border: 0; background: rgba(255,255,255,.12);
+  color: #fff; width: 36px; height: 36px;
+  border-radius: 10px; font-size: 18px; line-height: 1;
+  cursor: pointer; backdrop-filter: blur(4px);
+}
+#zoomClose:hover{ background: rgba(255,255,255,.25); }
+
+/* optional: cursor saat drag */
+#imgZoomOverlay img.grabbing{ cursor: grabbing; }
+
+.chat-date-row{
+  display:flex;
+  justify-content:center;
+  margin:10px 0;
+}
+.chat-date-chip{
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  color:#334155;          /* slate-ish */
+  background:#eef4ff;     /* lembut, nyambung tema biru */
+  border:1px solid #e5e7eb;
+}
+
+.bubble .bubble-time{
+  font-size:10px;
+  opacity:.6;
+  margin-top:4px;
+  text-align:right;       /* jam di pojok */
+}

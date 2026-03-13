@@ -1,0 +1,60 @@
+# ======================
+# NODE MODULES
+# ======================
+node_modules/
+
+# ======================
+# ENVIRONMENT FILE
+# ======================
+.env
+.env.*
+
+# ======================
+# LOG FILES
+# ======================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ======================
+# OS FILES
+# ======================
+.DS_Store
+Thumbs.db
+
+# ======================
+# BUILD / CACHE
+# ======================
+dist/
+build/
+
+# ======================
+# UPLOAD FILES (USER DATA)
+# ======================
+uploads/
+BunA3-Backend/uploads/
+
+# ======================
+# PAYMENT PROOF
+# ======================
+payment/
+bukti-pembayaran/
+
+# ======================
+# USER PROFILE IMAGE
+# ======================
+BunA3-User/assets/img/user/
+
+# ======================
+# EDITOR
+# ======================
+.vscode/
+.idea/
+
+# ======================
+# CAPACITOR / ANDROID BUILD
+# ======================
+android/app/build
+android/build
